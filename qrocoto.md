@@ -23,7 +23,7 @@ rrfs.xml
 and if found, qrocoto will run based on that XML file.
     
 If none of the above conditions exists, qrocoto will check how many XML files exist under the current directory.    
-If multiple XML files, then qrocoto quits and you will need to specify what XML file to use explicitly.
+If multiple XML files, then qrocoto quits and you will need to specify what XML file to use explicitly.   
 If only one XML file, qrocoto will run based on that XML file
 
 **2.2** qrocoto will define a **current cycle**. For real-time runs, it is the current UTC time; for retro runs, it is the first cycle.
@@ -39,7 +39,7 @@ If only one XML file, qrocoto will run based on that XML file
 ```
 rinfo [xmlfile]
 ```
-This is to get the general information of a workflow, such as realtime or not? current cycle for realtime; current, last and most recent active cycles for retro runs.
+This is to get the general information of a workflow, such as realtime or not, current cycle for realtime; current, last and most recent active cycles for retro runs.
 
 ### rrun
 wrapper to the rocotorun command
@@ -59,11 +59,11 @@ rstat 2 [xmlfile]
 ``` 
 The above command checks the running status of the current cycle, the previous, the 2 cycles and 20 cycles before the current cycle; the next, 2 cyles and 20 cycles after the current cycle.
 
-### rxboot
+### rboot
 ```
-rboot <cycles> <tasks> [xmlfile]
-rboot 202405270000 lbc_f01 [xmlfile]
-rboot 202405270000 -m=lbc [xmlfile]
+rboot <cycles> <tasks>
+rboot 202405270000 lbc_f01
+rboot 202405270000 -m=lbc
 ```
 This is to rocotoboot tasks at the given cycles. The second line means to reboot the `lbc_f01` task at the 202405270000 cycle and the third line to reboot the `lbc` metatask at the 202405270000.
 
@@ -77,7 +77,7 @@ similar as `rboot`, but do rocotowind
 ```
 rtasks <tasks> [number] [xmlfile]
 ```
-This is to check given tasks for the past(realtime) or next(retro) number of cycles. If number is missing at the command line, qrocoto will default it to 10.
+This is to check specified `tasks` for the past(realtime) or next(retro) `number` of cycles. If `number` is missing at the command line, rtasks will default it to 10.
 
 ### rcomplete
 similar as `rboot`, but do rocotocomplete

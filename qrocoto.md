@@ -11,7 +11,7 @@ module load qrocoto
 You may put the above lines into your .bashrc file; hence, you can always use qrocoto.
 
 ### 2. General information
-**2.1** qrocoto package can run with and without specifying an XML file name at the command line. 
+**2.1** qrocoto can run with and without specifying an XML file name at the command line. 
 If you don't specify, the qrocoto package will automatically check whether the following XML files exist under the current directory:
 ```
 RTMA_3D.xml

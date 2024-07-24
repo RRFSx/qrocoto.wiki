@@ -12,7 +12,7 @@ You may put the above lines into your .bashrc file; hence, you can always use qr
 
 ### 2. General information
 2.1 qrocoto package can run with and without specifying an XML file name at the command line. 
-If you don't specify what XML file, the qrocoto package will automatically check whether the following XML files exist under the current directory:
+If you don't specify, the qrocoto package will automatically check whether the following XML files exist under the current directory:
 ```
 RTMA_3D.xml
 HRRR_primary.xml
@@ -23,7 +23,7 @@ rrfs.xml
 and if found, qrocoto will run based on that XML file.
     
 If none of the above conditions exists, qrocoto will check how many XML files exist under the current directory.    
-If multiple XML files, then qrocoto quits and you will need to specify what XML file to use.
+If multiple XML files, then qrocoto quits and you will need to specify what XML file to use explicitly.
 If only one XML file, qrocoto will run based on that XML file
 
 2.2 qrocoto will define a **current cycle**. For real-time runs, it is the current UTC time; for retro runs, it is the first cycle.
@@ -35,7 +35,7 @@ If only one XML file, qrocoto will run based on that XML file
 ```
 rinfo [xmlfile]
 ```
-This is to check the general information of the workflow, such as realtime or retro runs? current cycle (first, last and most recent active cycles for retro runs)
+This is to get the general information of a workflow, such as realtime or not? current cycle for realtime; current, last and most recent active cycles for retro runs.
 
 ### rrun
 wrapper to the rocotorun command
@@ -43,4 +43,37 @@ wrapper to the rocotorun command
 rrun
 ```
 
-### 
+### rstat
+wrapper to the rocotostat command
+```
+rsat
+rstat -1
+rstat -2
+rstat -20
+rstat 1
+rstat 2
+``` 
+The above command checks the running status of the current cycle, the previous, the 2 cycles and 20 cycles before the current cycle; the next, 2 cyles and 20 cycles after the current cycle.
+
+### rxboot
+```
+rboot <cycles> <tasks>
+rboot 202405270000 lbc_f01
+rboot 202405270000 -m=lbc
+```
+This is to rocotoboot tasks at the given cycles. The second line means to reboot the `lbc_f01` task at the 202405270000 cycle and the third line to reboot the `lbc` metatask at the 202405270000.
+
+### rcheck
+similar as `rboot`, but do rocotocheck
+
+### rwind
+similar as `rboot`, but do rocotowind
+
+### rtasks
+```
+rtasks <tasks> [number]
+```
+This is to check given tasks for the past(realtime) or next(retro) number of cycles. If number is missing at the command line, qrocoto will default it to 10.
+
+### rcomplete
+similar as `rboot`, but do rocotocomplete

@@ -1,1 +1,1 @@
-Welcome to the qrocoto wiki!
+[How to use qrocoto?](qrocoto)

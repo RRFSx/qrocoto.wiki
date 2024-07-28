@@ -30,7 +30,7 @@ If none of the above conditions exists, qrocoto will check how many XML files ex
 If multiple XML files, then qrocoto quits and you will need to specify what XML file to use explicitly.   
 If only one XML file, qrocoto will run based on that XML file
 
-**2.2** qrocoto will define a **current cycle**. For real-time runs, it is the current UTC time; for retro runs, it is the first active cycle. If no active cycles, then output the cycle summary.
+**2.2** qrocoto will define a **current cycle**. For real-time runs, it is the current UTC time; for retro runs, it is the first **active **cycle. If no active cycles, then output the cycle summary.
 
 **2.3** qrocoto accepts tasks without a "-t" prefix, but needs a "-m=" prefix for metatasks (such as `-m=lbc`)
 
@@ -43,13 +43,18 @@ If only one XML file, qrocoto will run based on that XML file
 ```
 rinfo [xmlfile]
 ```
-This is to get the general information of a workflow, such as realtime or not, current cycle. It outputs cycles summary if no active cycle in a retro workflow.
+This is to get the general information of a workflow, such as realtime or retro, current cycle. It outputs a cycle summary if no active cycle in a retro workflow.
 
 ### rrun
 wrapper to the rocotorun command
 ```
 rrun [xmlfile]
+rrun [xmlfile] [offset]
 ```
+`rrun` is to run the whole workflow (all possible cycles)    
+`rrun 0` is to run the current cycle  
+`rrun 0 ic` is to run the ic task in the current cycle   
+`rrun 2024052700 ic` is to run the ic task in the 2024052700 cycle   
 
 ### rstat
 wrapper to the rocotostat command

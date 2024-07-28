@@ -7,9 +7,11 @@ FYI, [this presentation](https://docs.google.com/presentation/d/1H2pwch3QO26CwsY
 git clone https://github.com/rrfs2/qrocoto.git
 ```
 ```
-module use /path/to/qrocoto/modulefiles
+module use /PATH_TO_YOUR_qrocoto_location/modulefiles
 module load qrocoto
 ```
+**NOTE**: replace the above **/PATH_TO_YOUR_qrocoto_location** with your actual clone location.
+
 You may put the above lines into your .bashrc file; hence, you can always use qrocoto.
 
 ### 2. General information
@@ -28,9 +30,9 @@ If none of the above conditions exists, qrocoto will check how many XML files ex
 If multiple XML files, then qrocoto quits and you will need to specify what XML file to use explicitly.   
 If only one XML file, qrocoto will run based on that XML file
 
-**2.2** qrocoto will define a **current cycle**. For real-time runs, it is the current UTC time; for retro runs, it is the first cycle.
+**2.2** qrocoto will define a **current cycle**. For real-time runs, it is the current UTC time; for retro runs, it is the first active cycle. If no active cycles, then output the cycle summary.
 
-**2.3** qrocoto accepts tasks without a "-t" prefix, but need a "-m=" prefix for metatasks (such as `-m=lbc`)
+**2.3** qrocoto accepts tasks without a "-t" prefix, but needs a "-m=" prefix for metatasks (such as `-m=lbc`)
 
 **2.4** For every command in qrocoto, you can add a command line option `-v10` to run the rocoto command in the verbose mode.
 
@@ -41,7 +43,7 @@ If only one XML file, qrocoto will run based on that XML file
 ```
 rinfo [xmlfile]
 ```
-This is to get the general information of a workflow, such as realtime or not, current cycle for realtime; current, last and most recent active cycles for retro runs.
+This is to get the general information of a workflow, such as realtime or not, current cycle. It outputs cycles summary if no active cycle in a retro workflow.
 
 ### rrun
 wrapper to the rocotorun command

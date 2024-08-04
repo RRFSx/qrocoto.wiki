@@ -91,3 +91,14 @@ This is to check specified `tasks` for the past(realtime) or next(retro) `number
 
 ### rcomplete
 similar as `rboot`, but do rocotocomplete
+
+## other handy tools
+### findrrfsdirs
+Help to quickly find the COM, STMP, and LOG directories based on the current directory.   
+For example, if the current directory is `/mnt/lfs5/BMC/wrfruc/gge/nco/com/conus12km/1.0.1/rrfs.20240527/03`,   
+`findrrfsdirs` will output:
+```
+logs: /mnt/lfs5/BMC/wrfruc/gge/nco/com/conus12km/1.0.1/logs/rrfs.20240527/03
+com: /mnt/lfs5/BMC/wrfruc/gge/nco/com/conus12km/1.0.1/rrfs.20240527/03
+stmp: /mnt/lfs5/BMC/wrfruc/gge/nco/stmp/conus12km/1.0.1/rrfs.20240527/03
+```   

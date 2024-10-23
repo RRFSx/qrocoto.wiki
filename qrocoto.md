@@ -1,13 +1,14 @@
-A collection of 8 scripts that wrap the rocoto* commands to help us check the workflow running status Quickly.
+A collection of 8 scripts that wrap the rocoto* commands to help us check the workflow running status quickly.
 
 FYI, [this presentation](https://docs.google.com/presentation/d/1H2pwch3QO26CwsYdg2Jb1iJCiigMIjU0RGddUJTZxs8/edit#slide=id.g2e928ff665d_0_0) documented how Craig and I used the qrocoto tool to monitor the realtime RRFS_B/RTMA_B running status and identify the causes for any potential problems.
 
 ### 1. Clone and load `qrocoto`
 ```
-git clone https://github.com/rrfs2/qrocoto.git
+git clone https://github.com/rrfsx/qrocoto.git
 ```
 ```
-module use /PATH_TO_YOUR_qrocoto_location/modulefiles
+cd /PATH_TO_YOUR_qrocoto_location
+module use modulefiles
 module load qrocoto
 ```
 **NOTE**: replace the above **/PATH_TO_YOUR_qrocoto_location** with your actual clone location.

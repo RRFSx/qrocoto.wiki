@@ -73,10 +73,10 @@ The above command checks the running status of the current cycle, the previous, 
 ### rboot
 ```
 rboot <cycles> <tasks>
-rboot 202405270000 lbc_f01
+rboot 202405270000 lbc_g01
 rboot 202405270000 -m=lbc
 ```
-This is to rocotoboot tasks at the given cycles. The second line means to reboot the `lbc_f01` task at the 202405270000 cycle and the third line to reboot the `lbc` metatask at the 202405270000.
+This is to rocotoboot tasks at the given cycles. The second line means to reboot the `lbc_g01` task at the 202405270000 cycle and the third line to reboot the `lbc` metatask at the 202405270000 cycle.
 
 ### rcheck
 similar as `rboot`, but do rocotocheck
@@ -96,10 +96,16 @@ similar as `rboot`, but do rocotocomplete
 ## other handy tools
 ### findrrfsdirs
 Help to quickly find the COM, STMP, and LOG directories based on the current directory.   
-For example, if the current directory is `/mnt/lfs5/BMC/wrfruc/gge/nco/com/conus12km/1.0.1/rrfs.20240527/03`,   
+For example, if the current directory is   
+`/scratch1/BMC/wrfruc/gge/OPSROOT/hrly_12km/com/rrfs/v2.0.9/rrfsdet.20240527/09`,     
+   
 `findrrfsdirs` will output:
 ```
-logs: /mnt/lfs5/BMC/wrfruc/gge/nco/com/conus12km/1.0.1/logs/rrfs.20240527/03
-com: /mnt/lfs5/BMC/wrfruc/gge/nco/com/conus12km/1.0.1/rrfs.20240527/03
-stmp: /mnt/lfs5/BMC/wrfruc/gge/nco/stmp/conus12km/1.0.1/rrfs.20240527/03
+exp: /scratch1/BMC/wrfruc/gge/OPSROOT/hrly_12km/exp                                   
+logs: /scratch1/BMC/wrfruc/gge/OPSROOT/hrly_12km/com/rrfs/v2.0.9/logs/rrfsdet.20240527/09                                                                                   
+com: /scratch1/BMC/wrfruc/gge/OPSROOT/hrly_12km/com/rrfs/v2.0.9/rrfsdet.20240527/09   
+stmp: /scratch1/BMC/wrfruc/gge/OPSROOT/hrly_12km/stmp
 ```   
+### bkg_run [num_seconds] [YYYYMMDDHHMM]
+This command is to run the `rrun [YYYYMMDDHHMM]` command repeatedly every `num_seconds`. It can emulate the effect of continuous running ocotorun in the backbround, especially if it is launched inside [`screen`](https://www.youtube.com/watch?v=HomIzLB-HBc) or [`tmux`](https://www.youtube.com/watch?v=o-fwkpOy4j8) (both screen and tmux have been already installed on all NOAA RDHPCS).  
+This command may be helpful to act as `crontab` or `scrontab ` on Gaea; it is also helpful to reboot `tandem`

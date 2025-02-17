@@ -108,5 +108,5 @@ stmp: /scratch1/BMC/wrfruc/gge/OPSROOT/hrly_12km/stmp
 ```   
 ### bkg_run [num_seconds] [YYYYMMDDHHMM]
 This command is to execute the `rrun [YYYYMMDDHHMM]` command repeatedly every `num_seconds`.    
-It can emulate the effect of continuously executing the `rocotorun` command in the background, especially if `bkg_rrun` is launched inside [`screen`](https://www.youtube.com/watch?v=HomIzLB-HBc) or [`tmux`](https://www.youtube.com/watch?v=o-fwkpOy4j8) (both screen and tmux have been already installed and hence available on all NOAA RDHPCS).   
+It can emulate the effect of continuously executing the `rocotorun` command in the background, especially if `bkg_rrun` is launched inside [`screen`](https://www.youtube.com/watch?v=HomIzLB-HBc) or [`tmux`](https://www.youtube.com/watch?v=o-fwkpOy4j8) (both screen and tmux have been already installed and hence are available on all NOAA RDHPCS).   
 This command may be helpful to act as `crontab` or `scrontab ` on Gaea; it is also helpful to reboot rrfs-workflow `tandem` tasks on a given cycle and make sure the next task run upon the completion of the first task (eg. `bkg_rrun 202405270000`)

@@ -33,7 +33,7 @@ If only one XML file, qrocoto will run based on that XML file
 
 **2.2** qrocoto will define a **current cycle**. For real-time runs, it is the current UTC time; for retro runs, it is the first **active **cycle. If no active cycles, then output the cycle summary.
 
-**2.3** qrocoto accepts tasks without a "-t" prefix, but needs a "-m=" prefix for metatasks (such as `-m=lbc`)
+**2.3** qrocoto accepts task names **WITHOUT** the "-t" prefix, but needs a "-m=" prefix for a metatask (such as `-m=lbc`)
 
 **2.4** For every command in qrocoto, you can add a command line option `-v10` to run the rocoto command in the verbose mode.
 

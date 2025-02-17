@@ -35,7 +35,7 @@ If only one XML file, qrocoto will run based on that XML file
 
 **2.3** qrocoto accepts task names **WITHOUT** the "-t" prefix, but needs a "-m=" prefix for a metatask (such as `-m=lbc`)
 
-**2.4** For every command in qrocoto, you can add a command line option `-v10` to run the rocoto command in the verbose mode.
+**2.4** For every command in qrocoto, you can add a command line option `-v10` at the end to run the rocoto command in the verbose mode.
 
 **2.5** In the following examples, `[]` indicates optional, `<>` means required, `|` means `or`
 

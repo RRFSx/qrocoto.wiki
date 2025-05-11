@@ -71,6 +71,7 @@ rstat -20 [xmlfile]
 rstat [+]1 [xmlfile]
 rstat [+]2 [xmlfile]
 rstat [+]20 [xmlfile]
+rstat.all > tmp.txt
 ``` 
 The above command checks the running status of the current cycle, the previous, the 2 cycles and 20 cycles before the current cycle; the next, 2 cyles and 20 cycles after the current cycle.
 
@@ -114,3 +115,35 @@ stmp: /scratch1/BMC/wrfruc/gge/OPSROOT/hrly_12km/stmp
 This command is to execute the `rrun [YYYYMMDDHHMM]` command repeatedly every `num_seconds` (if `num_seconds`is missing, every 60 seconds).       
 It can emulate the effect of continuously executing the `rocotorun` command in the background, especially if `bkg_rrun` is launched inside [`screen`](https://www.youtube.com/watch?v=HomIzLB-HBc) or [`tmux`](https://www.youtube.com/watch?v=o-fwkpOy4j8) (both screen and tmux have been already installed and hence are available on all NOAA RDHPCS).   
 This command may be helpful to act as `crontab` or `scrontab ` on Gaea; it is also helpful to reboot rrfs-workflow tandem tasks on a given cycle and make sure the next task runs upon the completion of the first task (eg. `bkg_rrun 202405270000`)
+
+### prep_stabias
+This is used to prepare the initial satibas files. Check the `rrfs-workflow in depth` slides.
+
+### checkrrfsxml
+This is to get a quick summary of what tasks and cycledefs are defined in `rrfs.xml`
+
+### checkDA
+This is to get a quick summary of current DA settings based on `rrfs.xml`, `config/convinfo`, `config/satinfo` and `config/jedivar.yaml`.
+
+### yaml_list_obs, yaml_keep_obs, yaml_remove_obs
+`yaml_list_obs jedivar.yaml` lists available observers in the given super YAML file (jedivar.yaml or getkf.yaml).  
+`yaml_keep_obs jedivar.yaml "t133,q133,uv233"` keeps **ONLY** the specified t133,q133,uv233 observers in the given super YAML file.  
+`yaml_remove_obs jedivar.yaml "t133,q133,uv233"` removes the specified t133,q133,uv233 observers from the given super YAML file.  
+
+### satinfo_list_sis, satinfo_keep_sis, satinfo_remove_sis
+Note: `sis` stands for `Senor/Instrument/Satellite`.  
+`satinfo_list_sis satinfo` lists available SISs in the satinfo file.  
+`satinfo_keep_sis satinfo "abi_g16,abi_g18"` keeps **ONLY** the specified SISs in the satinfo file.  
+`satinfo_remove_sis satinfo "abi_g16,abi_g18"` removes the specified SISs from the satinfo file.  
+
+### convinfo_list_obs, convinfo_keep_obs, convinfo_remove_obs, convinfo_use_obs, convinfo_monitor_obs, convinfo_unuse_obs
+```
+# under expdir/config, assume qrocoto has been loaded 
+convinfo_list_obs   convinfo
+convinfo_remove_obs   convinfo  "t133,q133"        # remove the t133, q133 lines from convinfo
+mv  convinfo_old001  convinfo                      # restore the original convinfo
+convinfo_keep_obs    convinfo   "t133,q133,uv233"  # keep only the "t133, q133, uv233" lines in convinfo, remove all other entries
+convinfo_monitor_obs   convinfo   "t133,uv233"     #  set the iuse=-1 for t133, ie. monitor
+convinfo_unuse_obs   convinfo   "t133,uv233"       #  set the iuse=0 for t133, ie. do not use
+convinfo_use_obs   convinfo   "t133,uv233"         #  set the iuse=1 for t133, ie. assimilate
+```

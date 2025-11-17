@@ -175,4 +175,19 @@ These three commands wrap the `scontrol`, `squeue` commands.
 where `len` can be specified to change the maximum length for displaying job names.    
 `sqq` is to run `sq` continuously every 30 seconds
 
+#### 4.11 clean.comroot
+This helps users clean the comroot directory after a retro is completed.
+Users may want to modify the following sections to meet specific needs:
+```
+cleans["ungrib_ic"]=true
+cleans["ungrib_lbc"]=true
+cleans["ic"]=true
+cleans["lbc"]=true
+cleans["ioda_bufr"]=true
 
+cleans["prep_ic"]=true
+cleans["prep_lbc"]=true
+cleans["fcst"]=true
+cleans["jedivar"]=true
+cleans["mpassit"]=true
+```

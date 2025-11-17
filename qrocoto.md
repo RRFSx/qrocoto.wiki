@@ -147,3 +147,32 @@ convinfo_monitor_obs   convinfo   "t133,uv233"     #  set the iuse=-1 for t133, 
 convinfo_unuse_obs   convinfo   "t133,uv233"       #  set the iuse=0 for t133, ie. do not use
 convinfo_use_obs   convinfo   "t133,uv233"         #  set the iuse=1 for t133, ie. assimilate
 ```
+
+#### 4.9 taskinfo
+Quickly locate the log file, com and stmp directory of a task
+For example,
+```
+taskinfo 202405060000 fcst
+```
+will return the following information instantly:
+```
+----log file:
+/gpfs/f6/arfs-gsl/world-shared/gge/rrfs2/regressionTests/3km133tquv/com/rrfs/v2.1.2/logs/rrfs.20240506/00/det/rrfs_fcst_d3km_2024050600.log
+
+---com output:
+/gpfs/f6/arfs-gsl/world-shared/gge/rrfs2/regressionTests/3km133tquv/com/rrfs/v2.1.2/rrfs.20240506/00/fcst/det
+
+---stmp output:
+/gpfs/f6/arfs-gsl/world-shared/gge/rrfs2/regressionTests/3km133tquv/stmp/20240506/rrfs_fcst_00_v2.1.2/det
+```
+
+#### 4.10 sc, sq, sqq
+These three commands wrap the `scontrol`, `squeue` commands.    
+`sc <jobid>` shows the detailed information of a job    
+`sq [len]` checks jobs of the current user   
+`sq <user_name> [len]` checks jobs of the given user    
+`sq all [len]` checks all jobs    
+where `len` can be specified to change the maximum length for displaying job names.    
+`sqq` is to run `sq` continuously every 30 seconds
+
+

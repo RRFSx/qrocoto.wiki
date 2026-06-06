@@ -99,12 +99,12 @@ This is to check specified `tasks` for the past(realtime) or next(retro) `number
 similar as `rboot`, but do rocotocomplete
 
 ### 4. other handy tools
-#### 4.1 findrrfsdirs
+#### 4.1 finddirs
 Help to quickly find the COM, STMP, and LOG directories based on the current directory.   
 For example, if the current directory is   
 `/scratch1/BMC/wrfruc/gge/OPSROOT/hrly_12km/com/rrfs/v2.0.9/rrfsdet.20240527/09`,     
    
-`findrrfsdirs` will output:
+`finddirs` will output:
 ```
 exp: /scratch1/BMC/wrfruc/gge/OPSROOT/hrly_12km/exp                                   
 logs: /scratch1/BMC/wrfruc/gge/OPSROOT/hrly_12km/com/rrfs/v2.0.9/logs/rrfsdet.20240527/09                                                                                   

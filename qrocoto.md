@@ -119,7 +119,7 @@ This command may be helpful to act as `crontab` or `scrontab ` on Gaea; it is al
 #### 4.3 prep_stabias
 This is used to prepare the initial satibas files. Check the `rrfs-workflow in depth` slides.
 
-#### 4.4 checkrrfsxml
+#### 4.4 checkxml
 This is to get a quick summary of what tasks and cycledefs are defined in `rrfs.xml`
 
 #### 4.5 checkDA

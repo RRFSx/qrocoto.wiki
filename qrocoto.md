@@ -68,7 +68,7 @@ rstat -20 [xmlfile]
 rstat [+]1 [xmlfile]
 rstat [+]2 [xmlfile]
 rstat [+]20 [xmlfile]
-rstat.all > tmp.txt
+rstat.all [> tmp.txt]
 ``` 
 The above commands check the running status of the current cycle, the previous, the 2 cycles and 20 cycles before the current cycle; the next, 2 cyles and 20 cycles after the current cycle.
 
